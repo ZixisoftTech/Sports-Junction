@@ -554,9 +554,9 @@ $supplierCertificationTags = !empty($product['supplier_id']) ? \App\Models\Suppl
                     ?>
                     <div class="bg-white rounded-2xl border border-surface-container shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between group">
                         <!-- Image Container -->
-                        <div class="relative w-full h-56 bg-gray-100 overflow-hidden">
-                            <a href="<?= $relUrl ?>">
-                                <img src="<?= htmlspecialchars($relImg) ?>" alt="<?= htmlspecialchars($rel['name']) ?>" onerror="this.onerror=null;this.src='<?= htmlspecialchars($baseUrl) ?>/assets/images/logo.jpg';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="relative w-full h-56 bg-white border-b border-slate-100 overflow-hidden p-3">
+                            <a href="<?= $relUrl ?>" class="w-full h-full flex items-center justify-center">
+                                <img src="<?= htmlspecialchars($relImg) ?>" alt="<?= htmlspecialchars($rel['name']) ?>" onerror="window.handleImageError ? window.handleImageError(this, '<?= htmlspecialchars($baseUrl) ?>/assets/images/logo.jpg') : (this.onerror=null, this.src='<?= htmlspecialchars($baseUrl) ?>/assets/images/logo.jpg');" class="max-w-full max-h-full w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
                             </a>
                             
                             <?php if (!empty($rel['certificates'])): ?>

@@ -195,8 +195,8 @@ $isOwnSupplier = (\App\Models\Supplier::currentSupplierId() === $supplierId);
                         ?>
                         <div class="bg-white rounded-2xl border border-surface-container overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
                             <!-- Product Image -->
-                            <a href="<?= $prodUrl ?>" class="block relative aspect-square bg-slate-50 overflow-hidden">
-                                <img src="<?= htmlspecialchars($imgSrc) ?>" alt="<?= htmlspecialchars($p['name'] ?? $p['title']) ?>" onerror="this.onerror=null;this.src='<?= htmlspecialchars($baseUrl) ?>/assets/images/logo.jpg';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <a href="<?= $prodUrl ?>" class="relative aspect-square bg-white border-b border-slate-100 overflow-hidden p-3 flex items-center justify-center">
+                                <img src="<?= htmlspecialchars($imgSrc) ?>" alt="<?= htmlspecialchars($p['name'] ?? $p['title']) ?>" onerror="window.handleImageError ? window.handleImageError(this, '<?= htmlspecialchars($baseUrl) ?>/assets/images/logo.jpg') : (this.onerror=null, this.src='<?= htmlspecialchars($baseUrl) ?>/assets/images/logo.jpg');" class="max-w-full max-h-full w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
                                 <?php if (!empty($p['category_name'])): ?>
                                     <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-white/90 backdrop-blur-xs text-[10px] font-bold text-slate-700 border border-slate-200/80 shadow-2xs">
                                         <?= htmlspecialchars($p['category_name']) ?>
