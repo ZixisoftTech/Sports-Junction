@@ -166,6 +166,13 @@ $supplierCertificationTags = !empty($product['supplier_id']) ? \App\Models\Suppl
                 </div>
             </div>
 
+            <!-- Short Description -->
+            <?php if (!empty(trim((string)($product['short_description'] ?? '')))): ?>
+                <div class="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50/70 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
+                    <?= nl2br(htmlspecialchars(trim((string)$product['short_description']))) ?>
+                </div>
+            <?php endif; ?>
+
             <!-- Ready Stock & Sample Badge -->
             <div class="flex flex-wrap items-center gap-2 text-xs">
                 <?php if ((int)$product['sample_available'] === 1): ?>
@@ -322,11 +329,14 @@ $supplierCertificationTags = !empty($product['supplier_id']) ? \App\Models\Suppl
         </div>
     </div>
 
-    <!-- TABS SECTION: SPECIFICATIONS & LOGISTICS -->
+    <!-- TABS SECTION: DESCRIPTION, SPECIFICATIONS & LOGISTICS -->
     <div class="bg-white rounded-2xl border border-surface-container shadow-sm p-6 mb-12">
         <div class="border-b border-surface-container mb-6">
-            <nav class="flex items-center gap-8 text-sm font-headline font-bold">
-                <button type="button" onclick="switchTab('specs', this)" class="pb-3 border-b-2 border-primary text-primary tab-nav-btn focus:outline-none">
+            <nav class="flex flex-wrap items-center gap-6 sm:gap-8 text-sm font-headline font-bold">
+                <button type="button" onclick="switchTab('description', this)" class="pb-3 border-b-2 border-primary text-primary tab-nav-btn focus:outline-none">
+                    Product Description
+                </button>
+                <button type="button" onclick="switchTab('specs', this)" class="pb-3 border-b-2 border-transparent text-outline hover:text-on-surface tab-nav-btn focus:outline-none">
                     Technical Specifications
                 </button>
                 <button type="button" onclick="switchTab('logistics', this)" class="pb-3 border-b-2 border-transparent text-outline hover:text-on-surface tab-nav-btn focus:outline-none">
@@ -338,8 +348,22 @@ $supplierCertificationTags = !empty($product['supplier_id']) ? \App\Models\Suppl
             </nav>
         </div>
 
-        <!-- TAB 1: TECHNICAL SPECS -->
-        <div id="tab-content-specs" class="tab-pane-content space-y-4">
+        <!-- TAB 1: PRODUCT DESCRIPTION (LONG DESC) -->
+        <div id="tab-content-description" class="tab-pane-content space-y-4">
+            <h3 class="font-headline font-bold text-base text-on-surface mb-3">Product Description</h3>
+            <?php if (!empty(trim((string)($product['description'] ?? '')))): ?>
+                <div class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3">
+                    <?= nl2br(htmlspecialchars(trim((string)$product['description']))) ?>
+                </div>
+            <?php else: ?>
+                <div class="py-4 px-4 text-center text-xs text-outline border border-surface-container rounded-xl">
+                    Detailed product description is available upon direct inquiry.
+                </div>
+            <?php endif; ?>
+        </div>
+
+        <!-- TAB 2: TECHNICAL SPECS -->
+        <div id="tab-content-specs" class="tab-pane-content hidden space-y-4">
             <h3 class="font-headline font-bold text-base text-on-surface mb-3">Specification Matrix</h3>
             <div class="overflow-x-auto">
                 <table class="w-full text-xs text-left border border-surface-container rounded-xl overflow-hidden">
@@ -382,16 +406,6 @@ $supplierCertificationTags = !empty($product['supplier_id']) ? \App\Models\Suppl
                     </tbody>
                 </table>
             </div>
-
-            <!-- Full Description Prose -->
-            <?php if (!empty($product['description'])): ?>
-                <div class="pt-6">
-                    <h4 class="font-headline font-bold text-sm text-on-surface mb-2">Manufacturing Overview</h4>
-                    <div class="text-xs text-on-surface-variant leading-relaxed space-y-2">
-                        <?= nl2br(htmlspecialchars($product['description'])) ?>
-                    </div>
-                </div>
-            <?php endif; ?>
         </div>
 
         <!-- TAB 2: PACKAGING & LOGISTICS -->
