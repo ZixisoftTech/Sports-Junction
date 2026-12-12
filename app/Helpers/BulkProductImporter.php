@@ -1512,7 +1512,9 @@ class BulkProductImporter
                 $map[$idx] = 'available_quantity';
             } elseif (str_contains($hClean, 'short_description') || str_contains($hClean, 'summary')) {
                 $map[$idx] = 'short_description';
-            } elseif (str_contains($hClean, 'description') || str_contains($hClean, 'detail')) {
+            } elseif (str_contains($hClean, 'customization')) {
+                $map[$idx] = 'customization_details';
+            } elseif (str_contains($hClean, 'description') || str_contains($hClean, 'detailed_technical') || $hClean === 'details') {
                 $map[$idx] = 'description';
             } elseif (str_contains($hClean, 'material')) {
                 $map[$idx] = 'material';
@@ -1522,8 +1524,6 @@ class BulkProductImporter
                 $map[$idx] = 'size';
             } elseif (str_contains($hClean, 'weight')) {
                 $map[$idx] = 'weight';
-            } elseif (str_contains($hClean, 'customization')) {
-                $map[$idx] = 'customization_details';
             } elseif (str_contains($hClean, 'custom_logo') || str_contains($hClean, 'logo')) {
                 $map[$idx] = 'custom_logo';
             } elseif (str_contains($hClean, 'custom_color')) {
